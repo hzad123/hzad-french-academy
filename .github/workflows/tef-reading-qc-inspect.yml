@@ -55,3 +55,7 @@ jobs:
           NODE
 
 # Verify release 21035bc7 after test correction.
+
+      - name: Verify credit wallet public assets
+        run: |
+          node --input-type=module -e "import {readFileSync} from 'node:fs';const js=readFileSync('/tmp/academy-app.js','utf8'),css=readFileSync('/tmp/academy.css','utf8');const c={wallet:js.includes('academy_credit_wallet'),checkout:js.includes('academy-credit-checkout'),dock:css.includes('.hz-credit-dock')};console.log('PUBLIC_WALLET='+JSON.stringify(c));if(Object.values(c).some(x=>!x))process.exitCode=1;"
